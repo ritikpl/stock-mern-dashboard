@@ -1,0 +1,70 @@
+.trade-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.trade-modal{
+    width:420px;
+    background:#fff;
+    border-radius:12px;
+    padding:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+.trade-modal h2{
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+    margin-bottom:18px;
+}
+
+.form-group label{
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.form-group input,
+.form-group select{
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    outline:none;
+}
+
+.trade-buttons{
+    display:flex;
+    justify-content:flex-end;
+    gap:15px;
+    margin-top:25px;
+}
+
+.cancel-btn{
+    padding:10px 20px;
+    border:none;
+    background:#999;
+    color:#fff;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.buy-btn{
+    padding:10px 20px;
+    border:none;
+    background:#387ed1;
+    color:#fff;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.buy-btn:hover{
+    background:#2567b8;
+}

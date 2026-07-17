@@ -1,0 +1,266 @@
+.server-page{
+    width:100%;
+    height:100vh;
+    background:#0f172a;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    position:relative;
+}
+
+.background-grid{
+    position:absolute;
+    inset:0;
+    background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+
+    background-size:40px 40px;
+}
+
+.error-card{
+
+    width:520px;
+    max-width:90%;
+    padding:50px;
+    border-radius:24px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(14px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    text-align:center;
+
+    position:relative;
+
+    z-index:10;
+}
+
+.chart-area{
+
+    height:120px;
+
+    margin-bottom:35px;
+
+    position:relative;
+}
+
+.chart-line{
+
+    position:absolute;
+
+    width:100%;
+
+    height:3px;
+
+    top:60px;
+
+    background:transparent;
+
+    border-bottom:4px solid #ff4d4f;
+
+    clip-path:polygon(
+    0 20%,
+    15% 45%,
+    28% 15%,
+    45% 55%,
+    60% 35%,
+    78% 72%,
+    100% 100%
+    );
+
+    animation:drop 2.5s infinite ease-in-out;
+}
+
+@keyframes drop{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(8px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+
+.dot{
+
+position:absolute;
+
+width:12px;
+
+height:12px;
+
+border-radius:50%;
+
+background:#ff4d4f;
+
+animation:pulseDot 1.5s infinite;
+
+}
+
+.dot1{
+
+top:48px;
+left:5%;
+
+}
+
+.dot2{
+
+top:35px;
+left:30%;
+
+}
+
+.dot3{
+
+top:55px;
+left:60%;
+
+}
+
+.dot4{
+
+top:82px;
+right:3%;
+
+}
+
+@keyframes pulseDot{
+
+0%{
+
+transform:scale(1);
+
+}
+
+50%{
+
+transform:scale(1.7);
+
+}
+
+100%{
+
+transform:scale(1);
+
+}
+
+}
+
+.pulse{
+
+width:90px;
+
+height:90px;
+
+border-radius:50%;
+
+margin:auto;
+
+border:4px solid #ff4d4f;
+
+animation:ring 2s infinite;
+
+margin-bottom:30px;
+
+}
+
+@keyframes ring{
+
+0%{
+
+transform:scale(.8);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:scale(1.4);
+
+opacity:0;
+
+}
+
+}
+
+.error-card h1{
+
+color:white;
+
+font-size:36px;
+
+margin-bottom:18px;
+
+}
+
+.error-card p{
+
+color:#cbd5e1;
+
+line-height:1.8;
+
+margin-bottom:35px;
+
+}
+
+.error-card button{
+
+padding:14px 34px;
+
+border:none;
+
+border-radius:10px;
+
+background:#387ed1;
+
+color:white;
+
+font-size:16px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.error-card button:hover{
+
+transform:translateY(-3px);
+
+background:#2467b6;
+
+}
+
+@media(max-width:700px){
+
+.error-card{
+
+padding:35px 25px;
+
+}
+
+.error-card h1{
+
+font-size:28px;
+
+}
+
+}
