@@ -41,8 +41,8 @@ const handleLogout = async () => {
     toast.success("Logout Successful");
 
     setTimeout(() => {
-      // window.location.href = `${import.meta.env.VITE_FRONTEND_URL}/login`;
-      window.location.href = "http://localhost:5173";
+      window.location.href = `${import.meta.env.VITE_FRONTEND_URL}/login`;
+      // window.location.href = "http://localhost:5173";
     }, 1000);
 
   } catch (error) {
