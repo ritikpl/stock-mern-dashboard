@@ -1,18 +1,14 @@
 import { FaMoon, FaSun, FaPlus } from "react-icons/fa";
 import "./TopBar.css";
-const user = JSON.parse(localStorage.getItem("user"));
-const username = user?.username || "User";
-const initials = username
-  .split(" ")
-  .map((word) => word[0])
-  .join("")
-  .toUpperCase();
+
 
 const TopBar = ({
+  user,
   darkMode,
   setDarkMode,
   setOpenTrade,
 }) => {
+    const username = user?.username || "User";
   return (
     <nav className="topbar">
       <div className="topbar-logo">
@@ -45,7 +41,9 @@ const TopBar = ({
         />
       </div>
     </nav>
+    
   );
+  console.log(user);
 };
 
 export default TopBar;

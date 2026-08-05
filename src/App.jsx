@@ -19,71 +19,83 @@ function App() {
   const [refreshData, setRefreshData] = useState(false);
   const [loading, setLoading] = useState(true);
   const [serverError, setServerError] = useState(false);
+  const [user, setUser] = useState(null);
 
-const verifyLogin = async () => {
-  try {
+  const verifyLogin = async () => {
+    try {
       await new Promise((resolve) => setTimeout(resolve, 3000));
-    await axios.get(`${import.meta.env.VITE_API_URL}/dashboard`, {
-      withCredentials: true,
-    });
+      console.log("API URL:", import.meta.env.VITE_API_URL);
+      const { data } = await axios.get(
+        `${import.meta.env.VITE_API_URL}/dashboard`,
+        {
+          withCredentials: true,
+        }
+      );
 
-    setLoading(false);
-  } catch (error) {
+      setUser(data.user);
+      console.log("Dashboard Response:", data);
+      console.log("Dashboard User:", data.user);
+      setLoading(false);
 
-    if (error.response?.status === 401) {
-      window.location.href = `${import.meta.env.VITE_FRONTEND_URL}/login`
-      return;
+
+    } catch (error) {
+
+      if (error.response?.status === 401) {
+        // window.location.href = `${import.meta.env.VITE_FRONTEND_URL}/login`
+         window.location.href = "http://localhost:5173";
+        return;
+      }
+
+      setServerError(true);
+      setLoading(false);
     }
+  };
 
-    setServerError(true);
-    setLoading(false);
-  }
-};
-
-  useEffect(() => { 
-  verifyLogin();
+  useEffect(() => {
+    verifyLogin();
   }, []);
 
   const refreshDashboard = () => {
-  setRefreshData((prev) => !prev);
-};
+    setRefreshData((prev) => !prev);
+  };
 
-if(serverError){
-    return(
-        <ServerError retry={verifyLogin}/>
+  if (serverError) {
+    return (
+      <ServerError retry={verifyLogin} />
     )
-}
+  }
 
 
-if (loading) {
-  return <LoadingScreen />;
-}
+  if (loading) {
+    return <LoadingScreen />;
+  }
 
-if (serverError) {
-  return (
-    <div className="error-screen">
-      <h1>⚠️ Server Error</h1>
+  if (serverError) {
+    return (
+      <div className="error-screen">
+        <h1>⚠️ Server Error</h1>
 
-      <p>
-        Unable to connect to the server.
-      </p>
+        <p>
+          Unable to connect to the server.
+        </p>
 
-      <button
-        onClick={() => window.location.reload()}
-      >
-        Retry
-      </button>
-    </div>
-  );
-}
+        <button
+          onClick={() => window.location.reload()}
+        >
+          Retry
+        </button>
+      </div>
+    );
+  }
 
 
   return (
     <div className={darkMode ? "app dark-theme" : "app"}>
       <TopBar
-       darkMode={darkMode}
-      setDarkMode={setDarkMode} 
-      setOpenTrade={setOpenTrade}
+        user={user}
+        darkMode={darkMode}
+        setDarkMode={setDarkMode}
+        setOpenTrade={setOpenTrade}
       />
 
       <div className="main-layout">
@@ -95,24 +107,24 @@ if (serverError) {
         />
 
         <TradeModal
-         open={openTrade}
+          open={openTrade}
           setOpen={setOpenTrade}
           refreshDashboard={refreshDashboard}
         />
 
         <div className={`content ${darkMode ? "dark" : ""}`}>
-          <Dashboard 
-          activeSection={activeSection}
-          refreshData={refreshData}
-          
+          <Dashboard
+            activeSection={activeSection}
+            refreshData={refreshData}
+
           />
-          
+
         </div>
 
         <ToastContainer
-        position="top-right"
-        autoClose={2500}
-        theme="colored"
+          position="top-right"
+          autoClose={2500}
+          theme="colored"
         />
 
       </div>

@@ -54,6 +54,17 @@
     background: #f7f9fc;
     transition: .3s;
 }
+.delete-icon {
+  color: #dc3545;
+  cursor: pointer;
+  font-size: 18px;
+  transition: 0.2s;
+}
+
+.delete-icon:hover {
+  color: #a71d2a;
+  transform: scale(1.2);
+}
 
 @media (max-width:768px){
 
